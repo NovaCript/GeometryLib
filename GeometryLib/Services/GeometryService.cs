@@ -46,7 +46,7 @@ public class GeometryService
     /// <exception cref="ArgumentNullException">Выбрасывается, если переданный объект равен null.</exception>
     public double CalculateAreaFigure(IFigure figure)
     {
-        Validator.FigureIsNull(figure);
+        Validator.ThrowIfNull(figure);
         return figure.CalculateArea();
     }
 }

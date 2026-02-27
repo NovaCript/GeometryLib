@@ -14,7 +14,7 @@ public static class Validator
     /// </summary>
     /// <param name="radius">Радиус окружности.</param>
     /// <exception cref="ArgumentOutOfRangeException">Выбрасывается, если радиус меньше или равен нулю.</exception>
-    public static void Radius(double radius)
+    internal static void EnsureValidRadius(double radius)
     {
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(radius);
     }
@@ -42,7 +42,7 @@ public static class Validator
     /// <param name="c">Сторона C.</param>
     /// <exception cref="ArgumentOutOfRangeException">Выбрасывается, если хотя бы одна сторона меньше или равна нулю.</exception>
     /// <exception cref="ArgumentException">Выбрасывается, если сумма двух сторон меньше или равна третьей.</exception>
-    public static void EnsureValidTriangle(double a, double b, double c)
+    internal static void EnsureValidTriangle(double a, double b, double c)
     {
         if (a <= 0 || b <= 0 || c <= 0)
         {
@@ -60,7 +60,7 @@ public static class Validator
     /// </summary>
     /// <param name="figure">Объект, реализующий интерфейс IFigure.</param>
     /// <exception cref="ArgumentNullException">Выбрасывается, если переданная фигура является null.</exception>
-    public static void FigureIsNull(IFigure figure)
+    public static void ThrowIfNull(IFigure figure)
     {
         ArgumentNullException.ThrowIfNull(figure);
     }

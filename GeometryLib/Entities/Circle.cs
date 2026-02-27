@@ -24,7 +24,7 @@ internal class Circle : IFigure
     /// <exception cref="ArgumentOutOfRangeException">Выбрасывается, если радиус меньше или равен нулю.</exception>
     public Circle(double radius)
     {
-        Validator.Radius(radius);
+        Validator.EnsureValidRadius(radius);
         this.Radius = radius;
     }
 

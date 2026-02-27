@@ -23,13 +23,13 @@ public class GeometryServiceTests
     public void CreateCircle_RadiusZero_ThrowException()
     {
         // проверка на невозможность создания круга с радиусом 0
-        Assert.ThrowsAny<Exception>(() => _service.CreateCircle(0));
+        Assert.ThrowsAny<ArgumentOutOfRangeException>(() => _service.CreateCircle(0));
     }
 
     [Fact]
     public void CreateCircle_NegativeRadius_ThrowException()
     {
-        Assert.ThrowsAny<Exception>(() => _service.CreateCircle(-5));
+        Assert.ThrowsAny<ArgumentOutOfRangeException>(() => _service.CreateCircle(-5));
     }
 
     [Theory]
@@ -62,7 +62,7 @@ public class GeometryServiceTests
     public void CreateTriangle_InvalidSides_ThrowExeption(double a, double b,
         double c)
     {
-        Assert.ThrowsAny<Exception>(() => _service.CreateTriangle(a, b, c));
+        Assert.ThrowsAny<ArgumentException>(() => _service.CreateTriangle(a, b, c));
     }
     
 }
